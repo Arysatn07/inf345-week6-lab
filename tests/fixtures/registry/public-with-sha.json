@@ -1,0 +1,105 @@
+{
+  "_comment": "A PUBLIC package whose last push was the marked commit, tagged with its full SHA and 'latest'. Shapes follow the OCI distribution spec; the index holds the amd64 image plus the provenance attestation docker/build-push-action attaches (platform unknown/unknown). Built from the documented formats - not recorded from ghcr.io, which this sandbox cannot reach.",
+  "token": {
+    "status": 200,
+    "body": {
+      "token": "djE6YWlzaGEtay9ub3Rlcy1hcGk6YW5vbnltb3Vz"
+    }
+  },
+  "tags": [
+    {
+      "status": 200,
+      "body": {
+        "name": "aisha-k/notes-api",
+        "tags": [
+          "0b3f1c29d8e6a7f4c2b19e0d5a6c7b8e9f0a1b2c",
+          "latest",
+          "{{SHA}}"
+        ]
+      }
+    }
+  ],
+  "manifests": {
+    "{{SHA}}": {
+      "status": 200,
+      "headers": {
+        "docker-content-digest": "sha256:5c1e04b7a2f36d1e8c9b0a7f6e5d4c3b2a1908f7e6d5c4b3a291807f6e5d4c3b",
+        "content-type": "application/vnd.oci.image.index.v1+json"
+      },
+      "body": {
+        "schemaVersion": 2,
+        "mediaType": "application/vnd.oci.image.index.v1+json",
+        "manifests": [
+          {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:9a8b7c6d5e4f30211203f4e5d6c7b8a9f0e1d2c3b4a5968778695a4b3c2d1e0f",
+            "size": 1051,
+            "platform": {
+              "architecture": "amd64",
+              "os": "linux"
+            }
+          },
+          {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:1f2e3d4c5b6a79880706f5e4d3c2b1a0f9e8d7c6b5a4938271605f4e3d2c1b0a",
+            "size": 566,
+            "annotations": {
+              "vnd.docker.reference.digest": "sha256:9a8b7c6d5e4f30211203f4e5d6c7b8a9f0e1d2c3b4a5968778695a4b3c2d1e0f",
+              "vnd.docker.reference.type": "attestation-manifest"
+            },
+            "platform": {
+              "architecture": "unknown",
+              "os": "unknown"
+            }
+          }
+        ]
+      }
+    },
+    "latest": {
+      "status": 200,
+      "headers": {
+        "docker-content-digest": "sha256:5c1e04b7a2f36d1e8c9b0a7f6e5d4c3b2a1908f7e6d5c4b3a291807f6e5d4c3b",
+        "content-type": "application/vnd.oci.image.index.v1+json"
+      },
+      "body": {
+        "schemaVersion": 2,
+        "mediaType": "application/vnd.oci.image.index.v1+json",
+        "manifests": [
+          {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:9a8b7c6d5e4f30211203f4e5d6c7b8a9f0e1d2c3b4a5968778695a4b3c2d1e0f",
+            "size": 1051,
+            "platform": {
+              "architecture": "amd64",
+              "os": "linux"
+            }
+          },
+          {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:1f2e3d4c5b6a79880706f5e4d3c2b1a0f9e8d7c6b5a4938271605f4e3d2c1b0a",
+            "size": 566,
+            "annotations": {
+              "vnd.docker.reference.digest": "sha256:9a8b7c6d5e4f30211203f4e5d6c7b8a9f0e1d2c3b4a5968778695a4b3c2d1e0f",
+              "vnd.docker.reference.type": "attestation-manifest"
+            },
+            "platform": {
+              "architecture": "unknown",
+              "os": "unknown"
+            }
+          }
+        ]
+      }
+    },
+    "*": {
+      "status": 404,
+      "body": {
+        "errors": [
+          {
+            "code": "MANIFEST_UNKNOWN",
+            "message": "manifest unknown"
+          }
+        ]
+      }
+    }
+  }
+}

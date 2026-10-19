@@ -1,0 +1,34 @@
+{
+  "_comment": "Public, but only 'latest' and an older commit are there - the marked commit was never pushed.",
+  "token": {
+    "status": 200,
+    "body": {
+      "token": "anon"
+    }
+  },
+  "tags": [
+    {
+      "status": 200,
+      "body": {
+        "name": "aisha-k/notes-api",
+        "tags": [
+          "latest",
+          "0b3f1c29d8e6a7f4c2b19e0d5a6c7b8e9f0a1b2c"
+        ]
+      }
+    }
+  ],
+  "manifests": {
+    "*": {
+      "status": 404,
+      "body": {
+        "errors": [
+          {
+            "code": "MANIFEST_UNKNOWN",
+            "message": "manifest unknown"
+          }
+        ]
+      }
+    }
+  }
+}

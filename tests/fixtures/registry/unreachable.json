@@ -1,0 +1,7 @@
+{
+  "_comment": "No network: the marker must SKIP the block, not fail the student.",
+  "token": {
+    "status": null,
+    "body": "Name or service not known"
+  }
+}

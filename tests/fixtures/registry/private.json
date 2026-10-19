@@ -1,0 +1,40 @@
+{
+  "_comment": "A private package: no anonymous token.",
+  "token": {
+    "status": 403,
+    "body": {
+      "errors": [
+        {
+          "code": "DENIED",
+          "message": "requested access to the resource is denied"
+        }
+      ]
+    }
+  },
+  "tags": [
+    {
+      "status": 401,
+      "body": {
+        "errors": [
+          {
+            "code": "UNAUTHORIZED",
+            "message": "authentication required"
+          }
+        ]
+      }
+    }
+  ],
+  "manifests": {
+    "*": {
+      "status": 401,
+      "body": {
+        "errors": [
+          {
+            "code": "UNAUTHORIZED",
+            "message": "authentication required"
+          }
+        ]
+      }
+    }
+  }
+}
