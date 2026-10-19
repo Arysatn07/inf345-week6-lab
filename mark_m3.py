@@ -595,13 +595,22 @@ def fetch_runs(slug, sha=None):
 
 
 class Docker:
-    """The four docker commands block 4 needs. Replaced by a fake in the tests."""
+    """The four docker commands block 4 needs. Replaced by a fake in the tests.
+
+    The image is always pulled and run as linux/amd64, the platform of GitHub's
+    runners and of the official marking. On an Apple Silicon Mac a plain pull
+    asks for linux/arm64 and fails with "no matching manifest"; with --platform,
+    Docker Desktop runs the amd64 image through emulation instead.
+    """
+
+    PLATFORM = "linux/amd64"
 
     def available(self):
         return run(["docker", "info"], timeout=25)[0] == 0
 
     def pull(self, ref):
-        rc, _, err = run(["docker", "pull", "--quiet", ref], timeout=420)
+        rc, _, err = run(["docker", "pull", "--quiet", "--platform", self.PLATFORM, ref],
+                         timeout=420)
         return rc == 0, err.strip()
 
     def size(self, ref):
@@ -612,8 +621,8 @@ class Docker:
             return None
 
     def start(self, ref, port):
-        rc, out, err = run(["docker", "run", "-d", "--rm", "-e", f"PORT={port}",
-                            "-p", f"{port}:{port}", ref], timeout=90)
+        rc, out, err = run(["docker", "run", "-d", "--rm", "--platform", self.PLATFORM,
+                            "-e", f"PORT={port}", "-p", f"{port}:{port}", ref], timeout=90)
         return (rc == 0), (out.strip() if rc == 0 else err.strip())
 
     def logs(self, cid):
@@ -925,8 +934,12 @@ def block_runs(ctx):
     ref = f"{ctx['image']}:{tag}"
     ok, err = dk.pull(ref)
     if not ok:
-        hint = (" Is the package public?"
-                if re.search(r"denied|unauthorized|not found", err, re.I) else "")
+        if re.search(r"no matching manifest", err, re.I):
+            hint = " The image has no linux/amd64 variant."
+        elif re.search(r"denied|unauthorized|not found", err, re.I):
+            hint = " Is the package public?"
+        else:
+            hint = ""
         return 0, f"could not pull {ref}.{hint} {err[:160]}"
     size = dk.size(ref)
     if size is not None and size > MAX_IMAGE_MB * 1000 * 1000:

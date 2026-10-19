@@ -690,5 +690,27 @@ class Helpers(unittest.TestCase):
         self.assertEqual(M.repo_slug("https://github.com/a/b/"), "a/b")
 
 
+class RealDockerCommands(unittest.TestCase):
+    """The real Docker class always asks for linux/amd64 (Apple Silicon laptops)."""
+
+    def test_pull_and_run_name_the_platform(self):
+        calls = []
+        real_run = M.run
+        M.run = lambda cmd, **kw: (calls.append(cmd), (0, "cid\n", ""))[1]
+        try:
+            dk = M.Docker()
+            self.assertTrue(dk.pull("ghcr.io/a/b:sha")[0])
+            self.assertTrue(dk.start("ghcr.io/a/b:sha", 9123)[0])
+        finally:
+            M.run = real_run
+        pull, start = calls
+        self.assertEqual(pull[:2], ["docker", "pull"])
+        self.assertIn("--platform", pull)
+        self.assertEqual(pull[pull.index("--platform") + 1], "linux/amd64")
+        self.assertEqual(start[:2], ["docker", "run"])
+        self.assertEqual(start[start.index("--platform") + 1], "linux/amd64")
+        self.assertEqual(start[-1], "ghcr.io/a/b:sha")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
