@@ -1,4 +1,4 @@
-# The Docker daemon on this machine. WHERE it is (a Unix socket, a Windows
+# The Docker daemon on this machvar.imageine. WHERE it is (a Unix socket, a Windows
 # named pipe, DOCKER_HOST) is a fact about your machine, so it is not written here.
 provider "docker" {}
 
@@ -16,7 +16,7 @@ resource "docker_container" "app" {
   name = "inf345-app"
   # BLANK 5 - a REFERENCE to the image resource's ID (resource type . name . attribute).
   # This one line tells Terraform: the image first, then the container.
-  image   = docker_image.app.image_id
+  image   = var.image
   restart = var.restart_policy
   env     = ["PORT=${var.internal_port}"]
 
@@ -32,7 +32,7 @@ resource "docker_container" "app" {
 
   ports {
     # BLANK 6 - the port the app listens on INSIDE the container (look at the env line)
-    internal = var.app_port
+    internal = var.internal_port
     external = var.host_port
   }
 
