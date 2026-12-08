@@ -519,3 +519,12 @@ those were the malicious ones in March 2026.
 
 Write the publish job as `.gitlab-ci.yml` (Monday's slide 20). Most companies in
 Kazakhstan run GitLab; this is the translation you will make in your first job.
+
+## Rollback
+
+To roll back a bad release, revert the commit that bumped the image tag in `k8s/deployment.yaml` and push to `main`:
+
+    git revert <commit-sha>
+    git push origin main
+
+Argo CD automatically detects the new commit on `main` and reconciles the cluster back to the previous image tag. We do not use `kubectl rollout undo` because imperative cluster changes drift from Git and are immediately overwritten by Argo CD (`selfHeal: true`).
