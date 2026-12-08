@@ -38,6 +38,6 @@ resource "docker_container" "app" {
 
   networks_advanced {
     # BLANK 7 - a REFERENCE to the network resource's name
-    name = ____
+    name = docker_network.app.name
   }
 }
