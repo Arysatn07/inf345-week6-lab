@@ -2,7 +2,7 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: app-config             # 20. the name blank 8 refers to, e.g. notes-config
+  name: app-config
 data:
-  PORT: "8080"           # 21. the port your app listens on - the same number as blank 7
-  <SECOND_SETTING>: "<VALUE>"           # 22. the setting from blank 9: its key, then its value
+  PORT: "8080"
+  GREETING: "hello"

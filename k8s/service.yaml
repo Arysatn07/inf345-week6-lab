@@ -2,11 +2,11 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: app             # 23. the name other Pods will use: http://<this name>/
+  name: app
 spec:
   selector:
-    app: app            # 24. which Pods? the label from blanks 3 and 4
+    app: app
   ports:
     - name: http
-      port: 80           # the Service's own port: http://<name>/ means port 80
-      targetPort: http   # 25. where to send the traffic in the Pod: your PORT, or the port's name
+      port: 80
+      targetPort: http
