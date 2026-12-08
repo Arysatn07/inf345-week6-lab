@@ -8,7 +8,7 @@ WORKDIR /app
 COPY app.py .
 
 RUN useradd -m -u 10001 appuser && chown -R appuser:appuser /app
-USER appuser
+USER 10001
 
 EXPOSE 8080
 CMD ["python3", "app.py"]
