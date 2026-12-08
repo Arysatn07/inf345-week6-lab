@@ -20,7 +20,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: app
-          image: ghcr.io/arysatn07/inf345-week6-lab:777aa12174cc3cb1472fa5306c4f20ccb7dd09cc
+          image: ghcr.io/arysatn07/inf345-week6-lab:e26aad71f8ffa33afc4830b77574c374ecbc583d
           ports:
             - name: http
               containerPort: 8080
