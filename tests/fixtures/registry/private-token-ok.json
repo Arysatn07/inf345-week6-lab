@@ -1,0 +1,35 @@
+{
+  "_comment": "A registry may hand out an anonymous token and refuse at the manifest instead. Same verdict.",
+  "token": {
+    "status": 200,
+    "body": {
+      "token": "anon"
+    }
+  },
+  "tags": [
+    {
+      "status": 401,
+      "body": {
+        "errors": [
+          {
+            "code": "UNAUTHORIZED",
+            "message": "authentication required"
+          }
+        ]
+      }
+    }
+  ],
+  "manifests": {
+    "*": {
+      "status": 401,
+      "body": {
+        "errors": [
+          {
+            "code": "UNAUTHORIZED",
+            "message": "authentication required"
+          }
+        ]
+      }
+    }
+  }
+}

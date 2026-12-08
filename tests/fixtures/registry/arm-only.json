@@ -1,0 +1,51 @@
+{
+  "_comment": "Built on an ARM laptop and pushed by hand: only linux/arm64.",
+  "token": {
+    "status": 200,
+    "body": {
+      "token": "anon"
+    }
+  },
+  "tags": [
+    {
+      "status": 200,
+      "body": {
+        "tags": [
+          "{{SHA}}"
+        ]
+      }
+    }
+  ],
+  "manifests": {
+    "{{SHA}}": {
+      "status": 200,
+      "headers": {
+        "docker-content-digest": "sha256:0123"
+      },
+      "body": {
+        "schemaVersion": 2,
+        "mediaType": "application/vnd.oci.image.index.v1+json",
+        "manifests": [
+          {
+            "digest": "sha256:0a",
+            "platform": {
+              "architecture": "arm64",
+              "os": "linux"
+            }
+          }
+        ]
+      }
+    },
+    "*": {
+      "status": 404,
+      "body": {
+        "errors": [
+          {
+            "code": "MANIFEST_UNKNOWN",
+            "message": "manifest unknown"
+          }
+        ]
+      }
+    }
+  }
+}

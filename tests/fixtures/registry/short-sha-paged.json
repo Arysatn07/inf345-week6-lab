@@ -1,0 +1,61 @@
+{
+  "_comment": "Tagged sha-<12 characters> (DOCKER_METADATA_SHORT_SHA_LENGTH=12), found only by listing the tags, which come in two pages.",
+  "token": {
+    "status": 200,
+    "body": {
+      "token": "anon"
+    }
+  },
+  "tags": [
+    {
+      "status": 200,
+      "headers": {
+        "Link": "</v2/aisha-k/notes-api/tags/list?last=latest&n=1>; rel=\"next\""
+      },
+      "body": {
+        "name": "aisha-k/notes-api",
+        "tags": [
+          "latest"
+        ]
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "name": "aisha-k/notes-api",
+        "tags": [
+          "sha-{{SHORT12}}"
+        ]
+      }
+    }
+  ],
+  "manifests": {
+    "sha-{{SHORT12}}": {
+      "status": 200,
+      "headers": {
+        "docker-content-digest": "sha256:77aa66bb55cc44dd33ee22ff110099887766554433221100ffeeddccbbaa9988"
+      },
+      "body": {
+        "schemaVersion": 2,
+        "mediaType": "application/vnd.oci.image.manifest.v1+json",
+        "config": {
+          "mediaType": "application/vnd.oci.image.config.v1+json",
+          "digest": "sha256:ab",
+          "size": 1
+        },
+        "layers": []
+      }
+    },
+    "*": {
+      "status": 404,
+      "body": {
+        "errors": [
+          {
+            "code": "MANIFEST_UNKNOWN",
+            "message": "manifest unknown"
+          }
+        ]
+      }
+    }
+  }
+}
